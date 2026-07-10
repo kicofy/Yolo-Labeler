@@ -23,7 +23,22 @@
 
 ## 项目价值
 
-小型目标检测项目需要一个无需复杂平台的本地标注工具。本工具把上传、绘框、自动保存和导出集中在一个简单 Web 应用中。
+小型目标检测项目需要一个无需复杂平台的本地标注工具。本工具把上传、绘框、自动保存和导出集中在一个简单 Flask Web 应用中。
+
+## 工作流
+
+- 上传图片或 ZIP 压缩包。
+- 创建类别标签并选择当前标签。
+- 在浏览器中绘制、移动、缩放、聚焦和删除边界框。
+- 按图片把标注自动保存为本地 JSON。
+- 导出包含 images、labels、classes.txt 和 data.yaml 的 YOLO 数据集 ZIP。
+
+## 核心功能
+
+- 多图片和 ZIP 上传。
+- 浏览器内绘制、移动、缩放和删除标注框。
+- 自动保存标注并在缩略图中预览。
+- 导出 Ultralytics 风格 YOLO 数据集包。
 
 ## 快速开始
 
@@ -38,23 +53,26 @@ python app.py
 
 打开 `http://127.0.0.1:5001`，上传图片或 ZIP 压缩包。
 
-## 核心功能
-
-- 支持多图片或 ZIP 上传。
-- 在浏览器中绘制、移动、缩放、聚焦和删除边界框。
-- 按图片自动保存标注，并在缩略图中预览标注框。
-- 导出包含 images、labels、classes.txt 和 data.yaml 的 YOLO 数据集 ZIP。
-
 ## 技术栈
 
-| Layer | Technology | Role |
+| 层级 | 技术 | 作用 |
 | --- | --- | --- |
 | 后端 | Flask | 上传、标注 API 和 ZIP 导出。 |
 | 图片 | Pillow | 图像信息和格式校验。 |
 | 前端 | HTML, CSS, vanilla JavaScript | 画布式标注交互。 |
 | 格式 | YOLO normalized boxes | 可用于 Ultralytics 风格训练。 |
 
+## 项目结构
+
+```text
+app.py              Flask API and export logic
+static/             browser UI, styles, and client code
+uploads/            local uploaded images during development
+annotations/        local annotation JSON files
+data/labels.json    class-label list
+exports/            generated dataset ZIP files
+```
 
 ## 项目说明
 
-这是本地标注辅助工具。开发时上传图片、标注、标签和导出文件会存放在仓库本地目录中。
+本地 `uploads/`、`annotations/` 和 `exports/` 是开发存储目录。生产使用前请清理或迁移。

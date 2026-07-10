@@ -23,7 +23,22 @@
 
 ## Why This Exists
 
-Small object-detection projects need a fast local labeler without a heavy platform setup. This tool keeps upload, drawing, autosave, and export in one simple web app.
+Small object-detection projects need a fast local labeler without a heavy platform setup. This tool keeps upload, drawing, autosave, and export in one simple Flask web app.
+
+## Workflow
+
+- Upload images or a ZIP archive.
+- Create class labels and choose the active label.
+- Draw, move, resize, focus, and delete bounding boxes in the browser.
+- Autosave annotations per image as local JSON.
+- Export a YOLO dataset ZIP with images, labels, classes.txt, and data.yaml.
+
+## Features
+
+- Multi-image and ZIP upload.
+- Browser-based box drawing, moving, resizing, and deletion.
+- Autosave annotations and thumbnail previews.
+- Ultralytics-style YOLO export package.
 
 ## Quickstart
 
@@ -38,13 +53,6 @@ python app.py
 
 Open `http://127.0.0.1:5001` and upload images or a ZIP archive.
 
-## Features
-
-- Upload multiple images or a ZIP archive.
-- Draw, move, resize, focus, and delete bounding boxes in the browser.
-- Autosave annotations per image and preview boxes in thumbnails.
-- Export images, labels, classes.txt, and data.yaml as a YOLO dataset ZIP.
-
 ## Tech Stack
 
 | Layer | Technology | Role |
@@ -54,7 +62,17 @@ Open `http://127.0.0.1:5001` and upload images or a ZIP archive.
 | Frontend | HTML, CSS, vanilla JavaScript | Canvas-style labeling interactions. |
 | Format | YOLO normalized boxes | Ready for Ultralytics-style training. |
 
+## Project Map
 
-## Project Notes
+```text
+app.py              Flask API and export logic
+static/             browser UI, styles, and client code
+uploads/            local uploaded images during development
+annotations/        local annotation JSON files
+data/labels.json    class-label list
+exports/            generated dataset ZIP files
+```
 
-This is a local labeling helper. It stores uploaded images, annotations, labels, and exports in repository-local folders during development.
+## Notes
+
+The local `uploads/`, `annotations/`, and `exports/` folders are development storage. Clean or relocate them for production usage.
