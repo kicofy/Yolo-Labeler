@@ -7,6 +7,8 @@
     &middot;
     <a href="#quickstart">Quickstart</a>
     &middot;
+    <a href="#features">Features</a>
+    &middot;
     <a href="#tech-stack">Tech Stack</a>
   </p>
 
@@ -21,26 +23,30 @@
   <img src=".github/assets/readme-hero.svg" alt="YOLO Dataset Label Tool overview image" width="100%" />
 </p>
 
-## Why This Exists
+## Overview
 
-Small object-detection projects need a fast local labeler without a heavy platform setup. This tool keeps upload, drawing, autosave, and export in one simple Flask web app.
+Small object-detection projects need a fast local labeler without a heavy platform setup.
 
-## Workflow
-
-- Upload images or a ZIP archive.
-- Create class labels and choose the active label.
-- Draw, move, resize, focus, and delete bounding boxes in the browser.
-- Autosave annotations per image as local JSON.
-- Export a YOLO dataset ZIP with images, labels, classes.txt, and data.yaml.
+This tool keeps upload, drawing, autosave, class management, and YOLO export in one simple Flask app.
 
 ## Features
 
-- Multi-image and ZIP upload.
-- Browser-based box drawing, moving, resizing, and deletion.
-- Autosave annotations and thumbnail previews.
-- Ultralytics-style YOLO export package.
+- Upload individual images or ZIP archives.
+- Create labels and draw/move/resize/delete bounding boxes in the browser.
+- Autosave per-image annotations as local JSON.
+- Preview thumbnails and annotation status.
+- Export a YOLO dataset ZIP with labels, classes, and `data.yaml`.
+
+## How It Works
+
+1. Upload images or a ZIP archive.
+2. Create or select the active class label.
+3. Draw boxes on each image and rely on autosave.
+4. Export the dataset when labeling is complete.
 
 ## Quickstart
+
+Run the project locally with the commands below.
 
 ```bash
 git clone https://github.com/Ha22yX/Yolo-Dataset-Label-Tool.git
@@ -53,6 +59,15 @@ python app.py
 
 Open `http://127.0.0.1:5001` and upload images or a ZIP archive.
 
+## Configuration
+
+| Item | Purpose |
+| --- | --- |
+| Storage folders | `uploads/`, `annotations/`, `exports/`, and `data/` are runtime project data. |
+| Labels | `data/labels.json` stores the class list. |
+| Export format | YOLO normalized coordinates are generated from saved box JSON. |
+| Cleanup | Remove local sample uploads/exports when preparing a clean repo or deployment. |
+
 ## Tech Stack
 
 | Layer | Technology | Role |
@@ -62,7 +77,7 @@ Open `http://127.0.0.1:5001` and upload images or a ZIP archive.
 | Frontend | HTML, CSS, vanilla JavaScript | Canvas-style labeling interactions. |
 | Format | YOLO normalized boxes | Ready for Ultralytics-style training. |
 
-## Project Map
+## Project Layout
 
 ```text
 app.py              Flask API and export logic
@@ -73,6 +88,10 @@ data/labels.json    class-label list
 exports/            generated dataset ZIP files
 ```
 
-## Notes
+## Status
 
-The local `uploads/`, `annotations/`, and `exports/` folders are development storage. Clean or relocate them for production usage.
+Local labeling utility. Runtime data folders are part of the working dataset, not source code.
+
+## License
+
+No project-wide open-source license has been declared yet.
